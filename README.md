@@ -91,7 +91,6 @@ The benchmark focuses on four representative traffic interaction archetypes:
 
 Each archetype requires a dedicated relevant-agent selector, matched-control selector and physically feasible intervention protocol.
 
-
 ## 5. Research Hypotheses
 
 The proposed evaluation framework investigates the following behavioural properties:
