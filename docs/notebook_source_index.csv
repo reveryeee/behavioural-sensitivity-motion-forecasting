@@ -1,0 +1,84 @@
+snapshot,original_cell_index_zero_based,original_label,change
+01_common_foundations.ipynb,3,Cell 1 Protocol v2 — Scope and Experimental Governance,source retained
+01_common_foundations.ipynb,6,Cell 2 Protocol v2 — Build Pilot Exposure Manifest,source retained
+01_common_foundations.ipynb,8,Cell 2B,source retained
+01_common_foundations.ipynb,9,Cell 3 Protocol v2 — Build Full AV2 Train / Val Scene Manifests,source retained
+01_common_foundations.ipynb,12,Cell 4 Protocol v2 — Freeze Train Protocol-Development Pools,source retained
+01_common_foundations.ipynb,14,Cell 5 Protocol v2 — Common Temporal and Coordinate Definitions,source retained
+01_common_foundations.ipynb,16,Cell 6 Protocol v2 — Common Target Eligibility,source retained
+01_common_foundations.ipynb,19,Cell 7 Protocol v2 — Unified AV2 Raw Scene Loader,source retained
+01_common_foundations.ipynb,21,Cell 8 Protocol v2 — First Design-Scene Sanity Check,source retained
+01_common_foundations.ipynb,23,Cell 9 Protocol v2 — Common Agent-History Evidence Layer,source retained
+01_common_foundations.ipynb,25,Cell 10 Protocol v2 — AV2 Map Schema Audit,source retained
+01_common_foundations.ipynb,27,Cell 11 Protocol v2 — Unified Lane-Graph Representation,source retained
+01_common_foundations.ipynb,29,Cell 12A Protocol v2 — Vehicle-Only Lane Matching Fix,source retained
+01_common_foundations.ipynb,32,Cell 13 Protocol v2 — Vehicle-Lane Assignment Distance Audit,cache deletion disabled
+01_common_foundations.ipynb,38,Cell 14 Protocol v2 — Full Design-8000 Vehicle-Lane Distance Audit Reuse Cell 13 preview and continue remaining scenes,cache deletion disabled
+01_common_foundations.ipynb,41,Cell 15 Protocol v2 — Lane-Boundary Geometry Sanity Check,source retained
+01_common_foundations.ipynb,45,Cell 16 Protocol v2 — Design-1000 Lane Polygon Audit,cache deletion disabled
+01_common_foundations.ipynb,48,Cell 17 Protocol v2 — Containment-First Vehicle Lane Association,cache deletion disabled
+02_car_following.ipynb,50,Cell 18 Protocol v2 — Broad Car-Following Structural Candidate Pool,source retained
+02_car_following.ipynb,53,Cell 19 Protocol v2 — Car-Following Historical Pair Evidence Broad CF candidates from Cell 18,cache deletion disabled
+02_car_following.ipynb,58,Cell 20 Protocol v2 — CF Joint Structural-Dynamic Diagnostic,source retained
+02_car_following.ipynb,61,Cell 21 Protocol v2 — Provisional Car-Following Selector Family,source retained
+02_car_following.ipynb,62,Cell 22 Protocol v2 — Held-out Hardening-4000 CF Selector Test,cache deletion disabled
+02_car_following.ipynb,66,Cell 23 Protocol v2 — Freeze Car-Following Relevant-Agent Selector,source retained
+02_car_following.ipynb,68,Cell 24 Protocol v2 — Broad Matched-Control Evidence Pool,cache deletion disabled
+02_car_following.ipynb,71,Cell 25 Protocol v2 — Matched-Control Rule Family,source retained
+02_car_following.ipynb,73,Cell 26 Protocol v2 — Control Matcher × Match-Quality Caliper,source retained
+02_car_following.ipynb,75,Cell 27 Protocol v2 — Held-out Control Matching Hardening,cache deletion disabled
+02_car_following.ipynb,78,Cell 28 Protocol v2 — Freeze Car-Following Matched Control,source retained
+02_car_following.ipynb,81,Cell 29 Protocol v2 — CF Intervention History / Feasibility Evidence,cache deletion disabled
+02_car_following.ipynb,85,Cell 30 Protocol v2 — Paired CF Braking Strength Feasibility,source retained
+02_car_following.ipynb,86,Cell 31 Protocol v2 — Paired Feasible Braking Capacity Audit,source retained
+02_car_following.ipynb,89,Cell 32 Protocol v2 — Fixed Braking Strength × Acceleration Audit,source retained
+02_car_following.ipynb,91,Cell 33 Protocol v2 — Baseline vs Intervention Acceleration Audit,source retained
+02_car_following.ipynb,94,Cell 34 Protocol v2 — Alpha Grid + Canonical Trajectory Intervention,source retained
+02_car_following.ipynb,97,Cell 35 Protocol v2 — Held-out CF Intervention Validation,cache deletion disabled
+02_car_following.ipynb,100,Cell 36 Protocol v2 — FREEZE Complete Car-Following Protocol,source retained
+03_merging.ipynb,103,Cell 37 Protocol v2 — Merging Broad Topology Opportunity Audit,source retained
+03_merging.ipynb,105,Cell 38 Protocol v2 — Merging Geometry + Arrival Timing Evidence Broad topology pairs from Cell 37,cache deletion disabled
+03_merging.ipynb,107,Cell 39 Protocol v2 — Merging Motion-State + ETA Recovery Audit,cache deletion disabled
+03_merging.ipynb,109,Cell 40 Protocol v2 — Merging Selector Family Diagnostic,source retained
+03_merging.ipynb,113,Cell 41 Protocol v2 — Merging S5 Lane-Heading Outlier Audit,source retained
+03_merging.ipynb,116,Cell 42 Protocol v2 — Merging Lane-Assignment Reconciliation,source retained
+03_merging.ipynb,119,Cell 43 Protocol v2 — Merging Lane-Disambiguation Rule Family,source retained
+03_merging.ipynb,122,Cell 44 Protocol v2 — Re-run Merging Pipeline after,source retained
+03_merging.ipynb,125,Cell 45 Protocol v2 — Merging D3 Pair Transition Audit,source retained
+03_merging.ipynb,127,Cell 46 Protocol v2 — MERGING Persistent Direction Consistency Audit,source retained
+03_merging.ipynb,130,Cell 47 Protocol v2 — MERGING Velocity-to-Lane Sanity Gate Family,source retained
+03_merging.ipynb,132,Cell 48 Protocol v2 — MERGING Full Design-8000 Scaling Audit,source retained
+03_merging.ipynb,134,Cell 49 Protocol v2 — MERGING Transitional Direction Audit,source retained
+03_merging.ipynb,137,Cell 50 Protocol v2 — MERGING Held-out Hardening-4000 Validation,source retained
+03_merging.ipynb,138,Cell 51 Protocol v2 — FREEZE MERGING Relevant-Agent Selector,source retained
+03_merging.ipynb,142,Cell 52 Protocol v2 — MERGING Broad Matched-Control Candidate Audit,source retained
+03_merging.ipynb,144,Cell 53 Protocol v2 — MERGING Control Matcher × Caliper Family,source retained
+03_merging.ipynb,146,Cell 54 Protocol v2 — MERGING Control Held-out Hardening Validation,source retained
+03_merging.ipynb,147,Cell 55 Protocol v2 — FREEZE MERGING Matched-Control Selector,source retained
+03_merging.ipynb,150,Cell 56 Protocol v2 — MERGING Arrival-Order & Intervention Semantics,source retained
+03_merging.ipynb,152,Cell 57 Protocol v2 — MERGING Actual W10 Intervention Feasibility Cell56 established the semantic candidate:,source retained
+03_merging.ipynb,154,Cell 58 Protocol v2 — MERGING Cell57 Failure Audit,source retained
+03_merging.ipynb,156,Cell 59 Protocol v2 — MERGING B3 Multi-alpha W10-only Intervention Cell58 established:,source retained
+03_merging.ipynb,157,Cell 60 Protocol v2 — MERGING ETA-Monotonicity Exception Audit Cell59 result:,source retained
+03_merging.ipynb,158,Cell 61 Protocol v2 — MERGING Signed ETA Semantic Repair Cell60 identified the only apparent monotonicity exception.,source retained
+03_merging.ipynb,159,Cell 62 Protocol v2 — MERGING Intervention Held-out Hardening,source retained
+03_merging.ipynb,160,Cell 63 Protocol v2 — FREEZE MERGING Counterfactual Intervention,source retained
+04_lane_change_wip.ipynb,163,Cell 64A Protocol v2 — Recover FROZEN Train Design/Hardening Split,source retained
+04_lane_change_wip.ipynb,164,Cell 64B Protocol v2 — LANE-CHANGE Broad Candidate Probe,source retained
+04_lane_change_wip.ipynb,167,Cell 65 Protocol v2 — LANE-CHANGE Zero-Candidate Waterfall Audit Cell64B returned:,source retained
+04_lane_change_wip.ipynb,171,Cell 66 Protocol v2 — LANE-CHANGE Transition Quality / Noise Audit,source retained
+04_lane_change_wip.ipynb,172,Cell 66F — FIX + CONTINUE DO NOT rerun Cell66.,source retained
+04_lane_change_wip.ipynb,173,Cell 67 Protocol v2 — LANE-CHANGE 12-Case Visual Geometry Audit,source retained
+04_lane_change_wip.ipynb,175,Cell 68 Protocol v2 — LANE-CHANGE Relevant Selector Candidate Families,source retained
+04_lane_change_wip.ipynb,177,Cell 69 Protocol v2 — LANE-CHANGE Geometric Adjacency Audit,source retained
+04_lane_change_wip.ipynb,179,Cell 70 Protocol v2 — LANE-CHANGE Full Design-8000 Validation,source retained
+04_lane_change_wip.ipynb,181,Cell 70F Protocol v2 — LANE-CHANGE FAST Design-2000 Validation,source retained
+04_lane_change_wip.ipynb,184,Cell 71 Protocol v2 — LANE-CHANGE Design-2000,source retained
+04_lane_change_wip.ipynb,185,Cell 72 Protocol v2 — LANE-CHANGE Direction-Consistency Audit,source retained
+04_lane_change_wip.ipynb,186,Cell 73 Protocol v2 — LANE-CHANGE Relevant Selector Consolidation,source retained
+04_lane_change_wip.ipynb,187,Cell 74 Protocol v2 — LANE-CHANGE Relevant Selector PRE-FREEZE,source retained
+04_lane_change_wip.ipynb,188,Cell 75 Protocol v2 — LANE-CHANGE Relevant Selector,source retained
+04_lane_change_wip.ipynb,189,Cell 76 Protocol v2 — LANE-CHANGE,source retained
+05_intersection_yielding_wip.ipynb,196,Cell 78 Protocol v2 — INTERSECTION-YIELDING,source retained
+05_intersection_yielding_wip.ipynb,197,Cell 79 Protocol v2 — INTERSECTION-YIELDING,source retained
+05_intersection_yielding_wip.ipynb,199,Cell 80 Protocol v2 — INTERSECTION-YIELDING,source retained

@@ -1,0 +1,4 @@
+# Minimal requirements for extracted Python utilities and smoke tests.
+# Full historical notebooks have additional dependencies; exact versions not recovered.
+numpy
+pandas
