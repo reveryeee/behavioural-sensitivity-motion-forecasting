@@ -104,8 +104,7 @@ The benchmark focuses on four representative traffic interaction archetypes:
 | Lane-change | A relevant vehicle changes into a lane associated with the target vehicle's traffic stream. |
 | Intersection-yielding | The target and relevant vehicles approach an intersection along potentially conflicting paths. |
 
-<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/564628ed-42b2-4f43-86af-45b229f65307" />
-
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/b3c8dbb5-966b-4167-ab7d-52d9f1d254de" />
 
 *Figure 1. Conceptual illustration of the four traffic interaction archetypes, highlighting target (T), relevant (R), and matched control (C) agents. These illustrations are schematic and do not represent actual Argoverse 2 samples or protocol-qualified matched controls.*
 
