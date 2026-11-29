@@ -179,9 +179,5 @@ The current repository does not yet constitute a fully validated or reproducible
 
 **Dingan Yan**
 
-M.Sc. in Civil Engineering, Technical University of Munich (TUM)
-
-Research Interests: Intelligent Transportation Systems, Travel Behaviour, Autonomous Driving, Motion Forecasting and Behavioural Evaluation.
-
 - [LinkedIn](https://www.linkedin.com/in/dingan-yan-9240b119b/)
 - [GitHub](https://github.com/reveryeee)
