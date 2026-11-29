@@ -1,0 +1,120 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "36",
+    "notebook_index_zero_based": 100,
+    "source_variable": "manifest",
+    "artifact_type": "reconstructed_from_notebook_source_and_saved_output",
+    "not_original_runtime_export": true,
+    "unresolved_fields": {
+      "frozen_at_utc": "datetime.now(timezone.utc).isoformat()"
+    }
+  },
+  "specification": {
+    "protocol_version": "v2",
+    "archetype": "car_following",
+    "status": "FROZEN",
+    "frozen_at_utc": null,
+    "unit_definition": "u_i = (scene, target T, relevant R, matched control C, archetype A)",
+    "target": {
+      "object_type": "vehicle",
+      "object_category": 3,
+      "target_must_not_be_AV": true,
+      "observed_frames": 50,
+      "future_frames": 60
+    },
+    "lane_association": {
+      "method": "containment-first",
+      "lane_type": "VEHICLE",
+      "rule": "Vehicle position must lie inside at least one VEHICLE lane polygon. If multiple polygons contain the point, select the lane with minimum centerline distance.",
+      "arbitrary_centerline_distance_threshold": null
+    },
+    "relevant_agent_selector": {
+      "name": "CF-S8-H20-hop2-D60",
+      "max_heading_difference_deg": 20.0,
+      "max_successor_hops": 2,
+      "longitudinal_distance_m": {
+        "min_exclusive": 0.0,
+        "max_inclusive": 60.0
+      },
+      "AV_allowed": false,
+      "multiple_candidate_resolution": "minimum positive longitudinal distance"
+    },
+    "matched_control": {
+      "name": "CF-Control-M3-Q2",
+      "structural_requirement": "C must be an ordinary lane-valid vehicle that does NOT satisfy the frozen Car-Following relevant-agent selector.",
+      "matching_features": [
+        "distance_to_target",
+        "current_speed",
+        "median_observed_history_speed"
+      ],
+      "matching_score": "mean within-scene percentile rank over the three matching gaps",
+      "calipers": {
+        "max_distance_gap_m": 15.0,
+        "max_current_speed_gap_mps": 3.0,
+        "max_history_speed_gap_mps": 3.0
+      }
+    },
+    "intervention": {
+      "name": "CF-Brake-W10-B3-Alpha025050075100",
+      "type": "paired longitudinal braking",
+      "open_loop": true,
+      "window_frames": 10,
+      "window_seconds": 1.0,
+      "peak_added_deceleration_mps2": 3.0,
+      "profile": "linear ramp",
+      "alpha_grid": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "final_speed_reduction_at_alpha1_mps": 1.5,
+      "position_construction": "shorten each original displacement along its original local travel direction",
+      "R_C_scalar_stimulus": "identical",
+      "full_strength_qualification": [
+        "R speed never becomes negative",
+        "C speed never becomes negative",
+        "R trajectory geometry feasible",
+        "C trajectory geometry feasible"
+      ],
+      "total_acceleration_hard_threshold": null,
+      "acceleration_policy": "Original high-acceleration observations are audited but are not automatically rejected. The intervention itself is bounded by the frozen added-deceleration profile."
+    },
+    "development": {
+      "dataset_split": "train",
+      "design_pool_scenes": 8000,
+      "hardening_pool_scenes": 4000,
+      "complete_TRC_units_design": 1311,
+      "complete_TRC_units_hardening": 691,
+      "final_intervention_units_design": 508,
+      "final_intervention_units_hardening": 252,
+      "validation_data_used_for_parameter_selection": false
+    },
+    "H5_sensitivity": {
+      "R_distance_m": [
+        40.0,
+        60.0,
+        80.0
+      ],
+      "control_main": "M3-Q2",
+      "control_loose": "M3-Q3",
+      "intervention_window_frames_diagnostic": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "braking_peak_mps2_diagnostic": [
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    "final_evaluation": {
+      "main_split": "full AV2 validation",
+      "clean_val_robustness": "Full validation excluding the 300 scenes previously exposed during v1 pilot",
+      "protocol_changes_after_val_inspection": "prohibited"
+    }
+  }
+}

@@ -18,9 +18,9 @@ The original notebook (Cells 1–4) records the following AV2 scene manifests an
 | Reserve | 8,000 | Reserved development data |
 | Full validation | 24,988 | Final evaluation source |
 | Pilot-exposed validation | 300 | Excluded from clean evaluation |
-| Clean validation | 24,688 | Intended final evaluation pool |
+| Clean validation | 24,688 | Robustness check excluding pilot exposure |
 
-The 20,000 training development scenes are distinct from the final validation pool. Hardening is a protocol check, not a formal model-performance evaluation.
+Cell 36 specifies Full-Val as the main final evaluation split and Clean-Val as a robustness check. The 20,000 training development scenes are distinct from the final validation pool. Hardening is a protocol check, not a formal model-performance evaluation.
 
 ## Common representation
 
@@ -51,4 +51,4 @@ Recorded in Cells 51, 55 and 63.
 
 ## Evidence and limitations
 
-This document summarises source code and saved historical outputs in the development notebook `experiment_v2.ipynb`. It is not a replacement for the full frozen machine-readable protocol files. No experiments were rerun for this documentation snapshot. Individual AV2 data, model weights, generated manifests and external checkpoint files are not included. The formal cross-model analysis and statistical tests remain future work.
+See the [reconstructed protocol specifications](../protocols/README.md) for machine-readable documentation. This document summarises source code and saved historical outputs in the development notebook `experiment_v2.ipynb`. It is not a replacement for the full frozen machine-readable protocol files. No experiments were rerun for this documentation snapshot. Individual AV2 data, model weights, generated manifests and external checkpoint files are not included. The formal cross-model analysis and statistical tests remain future work.

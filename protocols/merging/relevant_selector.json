@@ -1,0 +1,95 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "51",
+    "notebook_index_zero_based": 138,
+    "source_variable": "protocol_51",
+    "artifact_type": "reconstructed_from_notebook_source_and_saved_output",
+    "not_original_runtime_export": true,
+    "unresolved_fields": {
+      "frozen_at_utc": "freeze_time_51",
+      "frozen_results.design_8000.additional_statistics": "Original runtime summary includes additional distribution statistics; not recovered from freeze-cell stdout.",
+      "frozen_results.hardening_4000.additional_statistics": "Original runtime summary includes additional distribution statistics; not recovered from freeze-cell stdout."
+    }
+  },
+  "specification": {
+    "protocol_version": "v2",
+    "archetype": "merging",
+    "selector_name": "Merging-D3-S5-G60-v2",
+    "status": "FROZEN",
+    "frozen_at_utc": null,
+    "development_policy": {
+      "threshold_development": "AV2 Train Design-8000 only",
+      "held_out_validation": "AV2 Train Hardening-4000",
+      "AV2_Val_used_for_development": false
+    },
+    "unit_definition": {
+      "target": "focal target T",
+      "relevant": "structurally and dynamically relevant merging agent R",
+      "note": "Multiple relevant pairs may exist in one scene; each (scene, target, relevant) pair is retained as an independent benchmark candidate unit."
+    },
+    "common_target_requirements": {
+      "object_type": "VEHICLE",
+      "not_AV": true,
+      "observed_history": "timesteps 0-49 complete",
+      "future": "timesteps 50-109 complete",
+      "current_timestep": 49
+    },
+    "lane_assignment": {
+      "baseline": "containment-first VEHICLE-lane membership; nearest centerline among legally containing lanes",
+      "disambiguation": "D3 guarded heading-based correction",
+      "D3_old_heading_error_gt_deg": 30.0,
+      "D3_best_alternative_heading_error_le_deg": 20.0,
+      "D3_minimum_improvement_deg": 20.0,
+      "safeguard": "D3 correction only applies when the reconstructed nearest-centerline baseline agrees with the authoritative containment-first baseline."
+    },
+    "motion_requirements": {
+      "target_current_speed_min_mps": 1.0,
+      "relevant_current_speed_min_mps": 1.0,
+      "pair_history_window_frames": 10,
+      "pair_history_window_seconds": 1.0,
+      "pair_history_must_be_complete": true
+    },
+    "merging_topology": {
+      "description": "Target and relevant agent occupy distinct non-sequential approach branches that share a common downstream VEHICLE lane.",
+      "max_hops_to_join": 3
+    },
+    "interaction_pressure": {
+      "max_road_distance_to_join_m": 60.0,
+      "ETA_model": "constant-current-speed diagnostic ETA",
+      "max_absolute_ETA_gap_s": 4.0
+    },
+    "direction_sanity": {
+      "quantity": "velocity direction vs local selected-lane direction",
+      "pair_aggregation": "max(target_error, relevant_error)",
+      "max_error_deg": 60.0,
+      "heading_hard_gate": false,
+      "design_alternatives_audited_deg": [
+        30.0,
+        45.0,
+        60.0
+      ],
+      "selection_reason": "G60 preserves Design-side 30-60 degree cases that were predominantly consistent heading/velocity motion rather than clear assignment failures, while removing severe direction inconsistencies. Held-out Hardening-4000 preserved coverage and interaction-statistic stability."
+    },
+    "frozen_results": {
+      "design_8000": {
+        "pairs": 223,
+        "covered_scenes": 199
+      },
+      "hardening_4000": {
+        "pairs": 104,
+        "covered_scenes": 96
+      },
+      "coverage_pct": {
+        "design": 2.4875,
+        "hardening": 2.4
+      }
+    },
+    "not_frozen_here": [
+      "matched control selector",
+      "merging intervention",
+      "model inference",
+      "H1-H5 model-response metrics"
+    ]
+  }
+}

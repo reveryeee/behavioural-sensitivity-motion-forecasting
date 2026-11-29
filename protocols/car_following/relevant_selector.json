@@ -1,0 +1,45 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "23",
+    "notebook_index_zero_based": 66,
+    "source_variable": "selector_protocol",
+    "artifact_type": "reconstructed_from_notebook_source_and_saved_output",
+    "not_original_runtime_export": true,
+    "unresolved_fields": {}
+  },
+  "specification": {
+    "protocol_version": "v2",
+    "archetype": "car_following",
+    "selector_status": "frozen",
+    "selector_name": "CF-S8-H20-hop2-D60",
+    "candidate_requirements": {
+      "vehicle_lane_assignment": "containment-first VEHICLE-lane polygon association",
+      "agent_must_be_ahead": true,
+      "max_heading_difference_deg": 20.0,
+      "max_successor_hops": 2,
+      "max_longitudinal_distance_m": 60.0,
+      "AV_allowed_as_relevant_agent": false
+    },
+    "multiple_candidate_resolution": "select minimum positive longitudinal distance",
+    "NOT_used_as_main_selector_conditions": [
+      "minimum target speed",
+      "minimum agent speed",
+      "intersection exclusion",
+      "fixed 10-frame ahead persistence",
+      "fixed centerline-distance threshold"
+    ],
+    "H5_distance_sensitivity_m": [
+      40.0,
+      60.0,
+      80.0
+    ],
+    "development_evidence": {
+      "design_pool_scenes": 8000,
+      "hardening_pool_scenes": 4000,
+      "design_R_scenes": 1974,
+      "hardening_R_scenes": 1025
+    },
+    "governance": "Selector developed on Design-8000 and validated on held-out Hardening-4000. No AV2 validation scenes were used to select these parameters."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "74",
+    "notebook_index_zero_based": 187,
+    "source_variable": "protocol74",
+    "artifact_type": "reconstructed_from_notebook_source_and_saved_output",
+    "not_original_runtime_export": true,
+    "unresolved_fields": {
+      "created_utc": "datetime.now(timezone.utc).isoformat()",
+      "design_evidence.P3_design2000_cases": "sorted(P3_74['audit_case'].astype(str).tolist())"
+    }
+  },
+  "specification": {
+    "protocol_name": "LaneChange-Relevant-P3-v2",
+    "protocol_version": "v2",
+    "status": "PREHARDENING_LOCKED",
+    "created_utc": null,
+    "archetype": "lane_change",
+    "selector_role": "Relevant Agent R",
+    "data_governance": {
+      "development_pool": "Frozen Train Design-8000",
+      "discovery_subset": 300,
+      "independent_design_scale_validation_subset": 2000,
+      "discovery_validation_overlap": 0,
+      "hardening_pool": "Frozen Train Hardening-4000",
+      "hardening_scenes_used_before_lock": 0,
+      "validation_split_used_for_tuning": false,
+      "rule": "This protocol specification is locked before Hardening evaluation. Hardening outcomes must not be used to retune this protocol version."
+    },
+    "time": {
+      "dt_s": 0.1,
+      "observation_end_t": 49,
+      "lane_change_history_start_t": 30,
+      "lane_change_history_end_t": 49,
+      "history_window_frames": 20,
+      "history_window_seconds": 2.0
+    },
+    "lane_assignment": {
+      "map_lane_type": "VEHICLE",
+      "primary": "containment-first",
+      "disambiguation": "D3",
+      "D3_old_error_min_deg": 30.0,
+      "D3_best_error_max_deg": 20.0,
+      "D3_min_improvement_deg": 20.0,
+      "boundary_epsilon_m": 1e-06
+    },
+    "candidate_definition": {
+      "object_type": "VEHICLE",
+      "exclude_target": true,
+      "exclude_AV": true,
+      "candidate_present_at_t49": true,
+      "minimum_recent_states_t30_t49": 10,
+      "target_flow_compatibility": "At t49, candidate current lane must equal Target current lane, or be connected to it within one longitudinal graph hop in either direction.",
+      "target_flow_max_hops": 1
+    },
+    "lane_transition": {
+      "history": "compressed valid lane-ID blocks over t30..49",
+      "transition_used": "most recent source -> destination transition",
+      "minimum_number_of_blocks": 2,
+      "destination_must_reach_current_frame": true,
+      "destination_end_t": 49,
+      "destination_lane_must_equal_current_lane_t49": true,
+      "exclude_same_source_destination": true,
+      "exclude_longitudinal_progression": true,
+      "longitudinal_progression_hops": 2,
+      "longitudinal_exclusion": "Reject if source can reach destination or destination can reach source within <=2 successor hops."
+    },
+    "P3_conditions": {
+      "minimum_source_block_frames": 3,
+      "minimum_destination_block_frames": 3,
+      "minimum_block_persistence_seconds": 0.3,
+      "minimum_abs_lateral_shift_m": 0.5,
+      "motion_measurement": {
+        "pre_window": "[max(30, transition_t-5), transition_t-1]",
+        "pre_state": "earliest available state in pre_window",
+        "post_window": "[transition_t, min(49, transition_t+5)]",
+        "post_state": "latest available state in post_window",
+        "coordinate_frame": "vehicle local frame at pre_state",
+        "signed_lateral_axis": "positive = vehicle-left; negative = vehicle-right"
+      },
+      "explicit_side_adjacency_required": true,
+      "adjacency_sources": [
+        "source.left_neighbor_id == destination",
+        "source.right_neighbor_id == destination",
+        "destination.left_neighbor_id == source",
+        "destination.right_neighbor_id == source"
+      ],
+      "metadata_side_label_used_for_direction": false,
+      "geometry_direction_consistency_required": true,
+      "geometry_direction_definition": "Orient the Source-lane local tangent to the vehicle travel direction, compute the physical Source-to-Destination centerline offset in that vehicle-aligned frame, and require its signed lateral side to agree with the vehicle's signed lateral motion.",
+      "maximum_lane_blocks_t30_t49": 3,
+      "oscillation_rationale": "Allow limited lane-boundary ambiguity while excluding highly unstable lane-ID histories."
+    },
+    "not_used_as_selector_conditions": {
+      "metadata_left_right_direction_consistency": false,
+      "geometric_fallback_for_missing_explicit_adjacency": false,
+      "heading_change_hard_threshold": false,
+      "speed_hard_threshold": false,
+      "minimum_geometry_lane_spacing_threshold": false,
+      "geometry_angle_threshold": false
+    },
+    "benchmark_unit": {
+      "unit": "(scene, Target T, Relevant R)",
+      "multiple_R_per_scene": "allowed; each T-R pair is an independent unit",
+      "selector_independent_of_evaluated_prediction_model": true
+    },
+    "design_evidence": {
+      "design300_role": "Protocol discovery, noise diagnosis, candidate-family development and visual audit.",
+      "design2000_role": "Independent Design-side scale validation; non-overlapping with discovery-300.",
+      "design2000_counts": {
+        "broad": 73,
+        "motion_supported": 12,
+        "explicit_adjacent": 8,
+        "motion_geometry_direction_consistent": 8,
+        "P3": 7
+      },
+      "P3_design2000_cases": null
+    },
+    "hardening_policy": {
+      "next_dataset": "Frozen Train Hardening-4000",
+      "run_exactly_this_specification": true,
+      "retune_using_hardening": false,
+      "if_hardening_is_unsatisfactory": "Do not silently alter this protocol version. Record the failed hardening result. Any revised selector must be treated as a new protocol version and must not present the same Hardening set as untouched held-out evidence.",
+      "final_freeze_condition": "Freeze Lane-change Relevant selector only after held-out Hardening confirms acceptable coverage and qualitative/structural stability."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cells": [
+      "2",
+      "3",
+      "4",
+      "36"
+    ],
+    "artifact_type": "reconstructed_summary"
+  },
+  "train_universe": 199908,
+  "train_development": {
+    "random_seed": 42,
+    "sampling": "numpy.random.default_rng(seed).permutation of sorted unique Train scene IDs from Cell 3",
+    "design": 8000,
+    "hardening": 4000,
+    "reserve": 8000,
+    "total": 20000
+  },
+  "validation": {
+    "full_val": 24988,
+    "pilot_exposed": 300,
+    "clean_val": 24688,
+    "main_evaluation": "Full-Val",
+    "robustness_check": "Clean-Val",
+    "retune_after_validation_inspection": false
+  },
+  "scene_ids_included": false
+}

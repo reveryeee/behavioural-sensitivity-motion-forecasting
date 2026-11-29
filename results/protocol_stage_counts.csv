@@ -1,0 +1,5 @@
+archetype,subset,pool_scenes,relevant_units,relevant_covered_scenes,matched_TRC_units,intervention_qualified_units,relevant_count_basis,source_cells
+car_following,Design,8000,1974,1974,1311,508,scene,23;28;36
+car_following,Hardening,4000,1025,1025,691,252,scene,23;28;36
+merging,Design,8000,223,199,96,95,pair,51;55;63
+merging,Hardening,4000,104,96,41,40,pair,51;55;63

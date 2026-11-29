@@ -1,0 +1,42 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "28",
+    "notebook_index_zero_based": 78,
+    "source_variable": "control_protocol",
+    "artifact_type": "reconstructed_from_notebook_source_and_saved_output",
+    "not_original_runtime_export": true,
+    "unresolved_fields": {}
+  },
+  "specification": {
+    "protocol_version": "v2",
+    "archetype": "car_following",
+    "status": "frozen",
+    "control_name": "CF-Control-M3-Q2",
+    "candidate_requirement": "ordinary lane-valid vehicle that does not satisfy the frozen CF relevant-agent selector",
+    "matching_variables": [
+      "distance_to_target",
+      "current_speed",
+      "median_observed_history_speed"
+    ],
+    "score": "mean of within-scene percentile ranks for the three matching variables",
+    "main_caliper": {
+      "max_delta_distance_m": 15.0,
+      "max_delta_current_speed_mps": 3.0,
+      "max_delta_history_speed_mps": 3.0
+    },
+    "H5_loose_sensitivity": {
+      "name": "M3-Q3",
+      "max_delta_distance_m": 20.0,
+      "max_delta_current_speed_mps": 5.0,
+      "max_delta_history_speed_mps": 5.0
+    },
+    "development_counts": {
+      "design_frozen_R": 1974,
+      "design_complete_TRC_units": 1311,
+      "hardening_frozen_R": 1025,
+      "hardening_complete_TRC_units": 691
+    },
+    "governance": "Control matcher developed on Design-8000 and validated on held-out Hardening-4000. AV2 validation data were not used to choose the matcher or calipers."
+  }
+}

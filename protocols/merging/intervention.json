@@ -1,0 +1,99 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "63",
+    "notebook_index_zero_based": 160,
+    "source_variable": "protocol_63",
+    "artifact_type": "reconstructed_from_notebook_source_and_saved_output",
+    "not_original_runtime_export": true,
+    "unresolved_fields": {
+      "frozen_at_utc": "datetime.now(timezone.utc).isoformat()"
+    }
+  },
+  "specification": {
+    "protocol_version": "v2",
+    "archetype": "merging",
+    "component": "counterfactual_intervention",
+    "intervention_name": "Merging-OrderAware-B3-W10-A025050075100-v2",
+    "status": "FROZEN",
+    "frozen_at_utc": null,
+    "semantic_direction": {
+      "signed_arrival_gap": "g = ETA_R - ETA_T",
+      "if_g_ge_0": "R arrives later than Target; apply braking to both R and C",
+      "if_g_lt_0": "R arrives earlier than Target; apply acceleration to both R and C",
+      "semantic_goal": "increase absolute Target-Relevant arrival-time separation"
+    },
+    "strength": {
+      "peak_B_mps2": 3.0,
+      "window_s": 1.0,
+      "alphas": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "full_strength_final_abs_delta_v_mps": 1.5,
+      "full_strength_final_abs_position_shift_m": 0.5
+    },
+    "history_window": {
+      "timesteps": "40..49",
+      "frames": 10,
+      "duration_s": 1.0,
+      "requires_t39": false
+    },
+    "stimulus": {
+      "acceleration_profile": "a(t) = sign * alpha * B * t / T",
+      "speed_offset": "delta_v(t) = sign * alpha * B * t^2 / (2T)",
+      "position_offset": "delta_s(t) = sign * alpha * B * t^3 / (6T)",
+      "R_and_C_receive_identical_signed_scalar_profile": true,
+      "local_geometry": "position offset follows original local path/displacement direction",
+      "velocity_direction": "original velocity direction preserved where available"
+    },
+    "qualification": {
+      "criterion": "both R and C must pass speed and local-geometry feasibility at alpha=1",
+      "qualification_strength_alpha": 1.0,
+      "no_speed_clamping": true,
+      "failed_units_are_excluded": true,
+      "same_qualified_unit_set_used_for_all_alpha_levels": true
+    },
+    "signed_eta_proxy": {
+      "formula": "signed remaining road distance to merge point / current speed",
+      "negative_remaining_distance_allowed": true,
+      "meaning_of_negative_distance": "counterfactual R has already passed the merge point",
+      "used_for": "input-semantic validation only, not model-response H3"
+    },
+    "development_policy": {
+      "developed_on": "AV2 Train Design-8000",
+      "validated_once_on": "AV2 Train Hardening-4000",
+      "AV2_Val_used": false,
+      "post_hardening_retuning": false
+    },
+    "frozen_results": {
+      "Design-8000": {
+        "pre_intervention_TRC_units": 96,
+        "intervention_qualified_units": 95,
+        "qualification_pct": 98.95833333333333,
+        "eta_input_monotonic": "95/95",
+        "R_position_input_monotonic": "95/95",
+        "C_position_input_monotonic": "95/95"
+      },
+      "Hardening-4000": {
+        "pre_intervention_TRC_units": 41,
+        "intervention_qualified_units": 40,
+        "qualification_pct": 97.5609756097561,
+        "eta_input_monotonic": "40/40",
+        "R_position_input_monotonic": "40/40",
+        "C_position_input_monotonic": "40/40"
+      }
+    },
+    "important_distinction": "Input-level monotonicity verifies that the externally constructed counterfactual stimulus increases with alpha. It is NOT H3. H3 concerns monotonicity of model responses.",
+    "not_frozen_here": [
+      "model inference",
+      "H1 model-response directionality",
+      "H2 relevant-vs-control selectivity",
+      "H3 model-response monotonicity",
+      "H4 model ranking",
+      "H5 final robustness analyses"
+    ]
+  }
+}

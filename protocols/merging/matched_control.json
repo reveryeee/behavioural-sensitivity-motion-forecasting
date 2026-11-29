@@ -1,0 +1,85 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "55",
+    "notebook_index_zero_based": 147,
+    "source_variable": "protocol_55",
+    "artifact_type": "reconstructed_from_notebook_source_and_saved_output",
+    "not_original_runtime_export": true,
+    "unresolved_fields": {
+      "frozen_at_utc": "datetime.now(timezone.utc).isoformat()",
+      "frozen_results.design_8000.additional_statistics": "Original runtime summary includes additional distribution statistics; not recovered from freeze-cell stdout.",
+      "frozen_results.hardening_4000.additional_statistics": "Original runtime summary includes additional distribution statistics; not recovered from freeze-cell stdout."
+    }
+  },
+  "specification": {
+    "protocol_version": "v2",
+    "archetype": "merging",
+    "component": "matched_control",
+    "selector_name": "Merging-Control-M3-Q2-v2",
+    "status": "FROZEN",
+    "frozen_at_utc": null,
+    "structural_negative_definition": {
+      "same_scene_as_target_and_relevant": true,
+      "ordinary_vehicle": true,
+      "not_target": true,
+      "not_relevant": true,
+      "not_AV": true,
+      "complete_W10_history": true,
+      "current_speed_min_mps": 1.0,
+      "lane_assignment": "same frozen containment-first + D3 lane protocol as Merging R",
+      "max_velocity_to_lane_error_deg": 60.0,
+      "must_not_form_broad_merging_topology_with_target": true
+    },
+    "matching_features": [
+      "Euclidean distance to Target at current timestep",
+      "current speed",
+      "W10 median speed"
+    ],
+    "matching_score": {
+      "method": "mean within-unit percentile rank over the three absolute matching gaps",
+      "lower_is_better": true,
+      "deterministic_tiebreak_order": [
+        "matching score",
+        "distance gap",
+        "current-speed gap",
+        "W10-median-speed gap",
+        "control candidate ID"
+      ]
+    },
+    "main_caliper": {
+      "name": "Q2",
+      "max_distance_gap_m": 15.0,
+      "max_current_speed_gap_mps": 3.0,
+      "max_W10_median_speed_gap_mps": 3.0
+    },
+    "H5_loose_sensitivity": {
+      "name": "Q3",
+      "max_distance_gap_m": 20.0,
+      "max_current_speed_gap_mps": 5.0,
+      "max_W10_median_speed_gap_mps": 5.0
+    },
+    "development_policy": {
+      "matcher_and_caliper_developed_on": "AV2 Train Design-8000",
+      "validated_once_on": "AV2 Train Hardening-4000",
+      "AV2_Val_used": false,
+      "post_hardening_retuning": false
+    },
+    "frozen_results": {
+      "design_8000": {
+        "matched_units": 96,
+        "coverage_of_frozen_R_pct": 43.04932735426009
+      },
+      "hardening_4000": {
+        "matched_units": 41,
+        "coverage_of_frozen_R_pct": 39.42307692307692
+      }
+    },
+    "interpretation": "Control C is matched to relevant agent R on generic proximity and motion covariates while being structurally negative for the Merging relation with Target T.",
+    "not_frozen_here": [
+      "Merging counterfactual intervention",
+      "model inference",
+      "H1-H5 model-response metrics"
+    ]
+  }
+}

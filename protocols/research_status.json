@@ -1,0 +1,44 @@
+{
+  "provenance": {
+    "source": "experiment_v2.ipynb",
+    "original_cell": "Checkpoint after Cell80",
+    "artifact_type": "reconstructed_summary"
+  },
+  "car_following": {
+    "R": "FROZEN",
+    "C": "FROZEN",
+    "I": "FROZEN"
+  },
+  "merging": {
+    "R": "FROZEN",
+    "C": "FROZEN",
+    "I": "FROZEN"
+  },
+  "lane_change": {
+    "R": "PREHARDENING_LOCKED",
+    "final_frozen": false,
+    "design2000_P3": 7,
+    "hardening4000_P3": 5,
+    "visual_QA": "5/5 ACCEPT",
+    "full_design8000": "NOT_RUN",
+    "next": "Cell77A: unchanged locked P3 selector over full Design-8000"
+  },
+  "intersection_yielding": {
+    "R": "NOT_DEFINED",
+    "C": "NOT_STARTED",
+    "I": "NOT_STARTED",
+    "frozen_thresholds": null,
+    "design_discovery_scenes": 300,
+    "target_eligible": 262,
+    "target_lane_valid": 260,
+    "target_intersection_context": 212,
+    "crossing_scenes": 140,
+    "unique_TR_pairs": 546,
+    "lane_pair_hypotheses": 1805,
+    "basic_topology_survivors": 1003,
+    "median_crossing_angle_deg": 4.819,
+    "resume_point": "AFTER_CELL80_BEFORE_CELL81",
+    "next": "Cell81: unique-pair consolidation and route/motion consistency audit before conflict distance or ETA filtering",
+    "warning": "Topology survivors are not qualified relevant agents; no final thresholds are frozen."
+  }
+}
