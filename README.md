@@ -85,7 +85,7 @@ The benchmark focuses on four representative traffic interaction archetypes:
 | Lane-change | A lateral interaction in which a vehicle transitions into an adjacent lane, potentially influencing or responding to surrounding vehicles. |
 | Intersection-yielding | An interaction in which vehicles with potentially conflicting paths adjust their motion to negotiate crossing order at an intersection. |
 
-![Traffic Interaction Archetypes](figures/traffic_interaction_archetypes.png)
+<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/564628ed-42b2-4f43-86af-45b229f65307" />
 
 *Figure 1. Conceptual illustration of the four traffic interaction archetypes, highlighting target (T), relevant (R), and matched control (C) agents.*
 
