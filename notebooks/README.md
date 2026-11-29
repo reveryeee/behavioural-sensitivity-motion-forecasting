@@ -1,6 +1,6 @@
 # Experimental notebook index
 
-The original `experiment_v2.ipynb` is a Colab development notebook containing 202 notebook cells (106 code cells, including one empty cell, and 96 Markdown cells). It records exploratory diagnostics, rule development, protocol freezes and runtime checkpoints. It is being reviewed before publication; this index does not claim that cleaned notebooks are available yet.
+The original `experiment_v2.ipynb` is a Colab development notebook containing 202 notebook cells (106 code cells, and 96 Markdown cells). It records exploratory diagnostics, rule development, protocol freezes and runtime checkpoints. It is being reviewed before publication; this index does not claim that cleaned notebooks are available yet.
 
 The labels below are the researcher's **logical Cell numbers**, not the physical notebook indices or Jupyter execution counters.
 
