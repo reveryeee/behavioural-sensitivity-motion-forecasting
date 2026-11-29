@@ -1,6 +1,16 @@
 # behavioural-sensitivity-motion-forecasting
 A model-agnostic benchmark for evaluating behavioural sensitivity in autonomous driving motion forecasting through controlled counterfactual interventions and matched-agent comparisons.
 
+## Quick Navigation
+
+- [Experimental Protocol](docs/protocol_v2.md)
+- [Protocol Specifications](protocols/)
+- [Experimental Notebooks](notebooks/)
+- [Source Code](src/)
+- [Preliminary Results](results/)
+- [Research Roadmap](docs/roadmap.md)
+- [Research Issues](../../issues)
+- [Development Milestones](../../milestones)
 
 # Behavioural Sensitivity in Motion Forecasting
 
