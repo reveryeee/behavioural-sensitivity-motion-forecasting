@@ -78,12 +78,19 @@ flowchart TD
 
 The benchmark focuses on four representative traffic interaction archetypes:
 
-- Car-following
-- Merging
-- Lane-change
-- Intersection-yielding
+| Archetype | Definition |
+|---|---|
+| Car-following | A longitudinal interaction in which a following vehicle adjusts its motion in response to a leading vehicle travelling along the same lane. |
+| Merging | An interaction in which vehicles travelling along converging lanes adjust their motion to accommodate entry into a shared traffic stream. |
+| Lane-change | A lateral interaction in which a vehicle transitions into an adjacent lane, potentially influencing or responding to surrounding vehicles. |
+| Intersection-yielding | An interaction in which vehicles with potentially conflicting paths adjust their motion to negotiate crossing order at an intersection. |
+
+![Traffic Interaction Archetypes](figures/traffic_interaction_archetypes.png)
+
+*Figure 1. Conceptual illustration of the four traffic interaction archetypes, highlighting target (T), relevant (R), and matched control (C) agents.*
 
 Each archetype requires a dedicated relevant-agent selector, matched-control selector and physically feasible intervention protocol.
+
 
 ## 5. Research Hypotheses
 
